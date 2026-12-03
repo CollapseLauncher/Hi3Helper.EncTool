@@ -818,7 +818,7 @@ namespace Hi3Helper.Data
         private static readonly string? CurrentDirectoryPath = Directory.GetCurrentDirectory();
         private static readonly string? CurrentRootPath      = Path.GetPathRoot(CurrentDirectoryPath);
 
-        public static string GetFullyQualifiedPath(this ReadOnlySpan<char> path)
+        private static string GetFullyQualifiedPathCore(ReadOnlySpan<char> path)
         {
             const string uwpRelPathScheme = "ms-appx:///";
             const string uncStart         = "\\";
@@ -845,6 +845,14 @@ namespace Hi3Helper.Data
                 ? path[uwpRelPathScheme.Length..].TrimStart("\\/").ToString().GetFullyQualifiedPath()
                 // If path is relative, then combine with current directory
                 : Path.GetFullPath(Path.Combine(CurrentDirectoryPath ?? "", path.ToString()));
+        }
+
+        public static string GetFullyQualifiedPath(this ReadOnlySpan<char> path)
+        {
+            string newBuffer = GetFullyQualifiedPathCore(path);
+            NormalizePathInplaceNoTrim(newBuffer);
+
+            return newBuffer;
         }
 
         [return: NotNullIfNotNull(nameof(path))]
