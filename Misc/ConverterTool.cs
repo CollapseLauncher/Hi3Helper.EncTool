@@ -642,9 +642,24 @@ namespace Hi3Helper.Data
             return true;
         }
 
+        static int WindowWidth
+        {
+            get
+            {
+                try
+                {
+                    return Console.WindowWidth;
+                }
+                catch
+                {
+                    return 0;
+                }
+            }
+        }
+
         public static void WriteLeftRightMessage(string leftMessage, string rightMessage)
         {
-            int consoleSpaceRemain = Math.Max(Console.WindowWidth - (leftMessage.Length + rightMessage.Length + 1), 0);
+            int consoleSpaceRemain = Math.Max(WindowWidth - (leftMessage.Length + rightMessage.Length + 1), 0);
             Console.Write(leftMessage + new string(' ', consoleSpaceRemain) + rightMessage + '\r');
         }
 
